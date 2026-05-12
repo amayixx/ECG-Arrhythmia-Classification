@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Data Management ---
+# Ignore all files in the data directory
+data/raw/*
+data/processed/*
+
+# But keep the folder structure by allowing .gitkeep files
+!data/**/.gitkeep
+
+# --- Project Specifics ---
+.vscode/
+.DS_Store
+*.log
