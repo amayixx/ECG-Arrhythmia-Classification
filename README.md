@@ -48,7 +48,8 @@ python -m venv venv
 source venv/bin/activate  # On Windows: .\venv\Scripts\activate
 pip install -r requirements.txt
 
-''' On Windows:
+''' 
+On Windows:
 python -m venv venv
 .\venv\Scripts\activate         # if using PowerShell .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt

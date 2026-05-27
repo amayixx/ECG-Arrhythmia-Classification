@@ -6,13 +6,13 @@ def download_project_data():
     raw_dir = os.path.join('data', 'raw')
     os.makedirs(raw_dir, exist_ok=True)
 
-    # 1. Obtener la lista de pacientes (RECORDS)
+    # 1. Obtain the list of records (RECORDS)
     print("Fetching records list...")
     r = requests.get(base_url + "RECORDS")
     records = r.text.strip().split('\n')
 
-    # 2. Descargar archivos para cada paciente
-    # Extensiones necesarias para el análisis de ECG
+    # 2. Download files for each patient/record
+    # Extensions necessary for ECG analysis
     extensions = ['.dat', '.hea', '.atr']
 
     for record in records:
@@ -33,7 +33,7 @@ def download_project_data():
                 except Exception as e:
                     print(f"Error: {e}")
             else:
-                pass # Ya existe
+                print(f"File {file_name} already exists.")
 
     print(f"✅ All data synced to {raw_dir}")
 
