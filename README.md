@@ -47,6 +47,12 @@ Clone the repository and set up the virtual environment to ensure all dependenci
 python -m venv venv
 source venv/bin/activate  # On Windows: .\venv\Scripts\activate
 pip install -r requirements.txt
+
+''' On Windows:
+python -m venv venv
+.\venv\Scripts\activate         # if using PowerShell .\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+'''
 ```
 ### 2. Automated Data Acquisition
 To ensure reproducibility and handle the dataset size efficiently, we have developed a dedicated script to fetch the records directly from PhysioNet. Run the following command:
