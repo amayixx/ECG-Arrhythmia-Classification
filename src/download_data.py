@@ -35,7 +35,7 @@ def download_project_data():
             else:
                 pass # Ya existe
 
-    print(f"✅ All data synced to {raw_dir}")
+    print(f"All data synced to {raw_dir}")
 
 if __name__ == "__main__":
     download_project_data()
