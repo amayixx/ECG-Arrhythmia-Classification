@@ -5,5 +5,15 @@ scipy
 scikit-learn
 neurokit2
 notebook
+ipykernel
 wfdb
 requests
+# torch/torchvision: install from the XPU index to get GPU acceleration on
+# Intel integrated/discrete GPUs in addition to CPU, e.g.:
+#   pip install --index-url https://download.pytorch.org/whl/xpu torch torchvision
+# (plain `pip install torch torchvision` also works, CPU-only, if you don't need GPU)
+torch
+torchvision
+PyWavelets
+pillow
+seaborn

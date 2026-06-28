@@ -52,6 +52,36 @@ def extract_rt_windows(signal: np.ndarray, peak_indices: np.ndarray,
     return np.asarray(windows, dtype=float)
 
 
+def extract_beat_windows(signal: np.ndarray, r_peaks: np.ndarray,
+                         samples_before: int = 90, samples_after: int = 160,
+                         pad_mode: str = 'edge') -> np.ndarray:
+    """Extract fixed-length windows centred on each R peak.
+
+    Default offsets (90 samples before, 160 after at 360Hz) follow the
+    standard AAMI/de Chazal beat-window convention, capturing the QRS
+    onset in addition to the R-T segment used by extract_rt_windows.
+    """
+    signal = np.asarray(signal, dtype=float)
+    window_len = samples_before + samples_after
+    windows = []
+
+    for peak in r_peaks:
+        peak = int(peak)
+        start = peak - samples_before
+        end = peak + samples_after
+
+        pad_left = max(0, -start)
+        pad_right = max(0, end - len(signal))
+        window = signal[max(0, start):min(len(signal), end)]
+
+        if pad_left or pad_right:
+            window = np.pad(window, (pad_left, pad_right), mode=pad_mode)
+
+        windows.append(window[:window_len])
+
+    return np.asarray(windows, dtype=float)
+
+
 def windows_to_binary_images(windows: np.ndarray,
                              image_size: tuple[int, int] = (256, 256)) -> np.ndarray:
     """Convert each RT window to a 256x256 binary image (white background, black line)."""
