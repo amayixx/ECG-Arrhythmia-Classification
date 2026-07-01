@@ -30,9 +30,21 @@ def _extract_targets(dataset: Dataset) -> np.ndarray:
     raise TypeError(f"Cannot extract targets from dataset of type {type(dataset)}")
 
 
-def compute_class_weights(dataset: Dataset, num_classes: int, device: torch.device) -> torch.Tensor:
+def compute_class_weights(dataset: Dataset, num_classes: int, device: torch.device,
+                          max_weight: float = 10.0) -> torch.Tensor:
+    """Inverse-frequency class weights, square-root-dampened and capped at ``max_weight``.
+
+    Raw inverse-frequency weighting (``compute_class_weight('balanced', ...)``) blows up on
+    AAMI's natural class distribution: a class with single-digit beat counts (e.g. ``Q``) gets a
+    weight in the hundreds or thousands relative to ``N``. That lets a handful of examples
+    dominate the loss, which crushes recall on the majority class (``N``) without meaningfully
+    improving the minority class — there's no signal to learn from 8 examples regardless of how
+    hard the loss pushes on them. Square-rooting and capping keeps the loss tilted toward rare
+    classes without that runaway effect.
+    """
     targets = _extract_targets(dataset)
-    weights = compute_class_weight('balanced', classes=np.arange(num_classes), y=targets)
+    raw_weights = compute_class_weight('balanced', classes=np.arange(num_classes), y=targets)
+    weights = np.minimum(np.sqrt(raw_weights), max_weight)
     return torch.tensor(weights, dtype=torch.float32, device=device)
 
 
