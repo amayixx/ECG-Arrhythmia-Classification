@@ -8,7 +8,7 @@ of writing a custom Dataset.
 from pathlib import Path
 
 import torch
-from torch.utils.data import DataLoader, random_split
+from torch.utils.data import DataLoader, Dataset, random_split
 from torchvision import datasets, transforms
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
@@ -24,10 +24,46 @@ def build_image_folder(cache_dir: str | Path, image_size: int = 224) -> datasets
     return datasets.ImageFolder(str(cache_dir), transform=transform)
 
 
+class _RemappedDataset(Dataset):
+    """Wraps an ImageFolder, remapping and optionally filtering class labels.
+
+    ``class_remap``: {old_class_name: new_class_name}. Classes whose old name
+    is absent from the map are excluded from the dataset entirely — useful for
+    dropping under-represented classes (e.g. F and Q) from the 3-class stage
+    without having to rebuild the scalogram cache.
+    """
+
+    def __init__(self, folder: datasets.ImageFolder, class_remap: dict[str, str]):
+        self._folder = folder
+        new_class_names = sorted(set(class_remap.values()))
+        self.classes = new_class_names
+        new_class_to_idx = {c: i for i, c in enumerate(new_class_names)}
+
+        old_to_new: dict[int, int] = {}
+        for old_name, old_idx in folder.class_to_idx.items():
+            new_name = class_remap.get(old_name)
+            if new_name is not None:
+                old_to_new[old_idx] = new_class_to_idx[new_name]
+
+        self._indices = [i for i, (_, c) in enumerate(folder.samples) if c in old_to_new]
+        self._new_targets = [old_to_new[folder.samples[i][1]] for i in self._indices]
+        self.targets = self._new_targets  # needed by compute_class_weights
+
+    def __len__(self) -> int:
+        return len(self._indices)
+
+    def __getitem__(self, idx: int):
+        img, _ = self._folder[self._indices[idx]]
+        return img, self._new_targets[idx]
+
+
 def build_train_val_loaders(cache_dir: str | Path, batch_size: int = 32,
                             val_fraction: float = 0.2, image_size: int = 224,
-                            seed: int = 42) -> tuple[DataLoader, DataLoader, list[str]]:
-    dataset = build_image_folder(cache_dir, image_size=image_size)
+                            seed: int = 42,
+                            class_remap: dict[str, str] | None = None,
+                            ) -> tuple[DataLoader, DataLoader, list[str]]:
+    folder = build_image_folder(cache_dir, image_size=image_size)
+    dataset: Dataset = _RemappedDataset(folder, class_remap) if class_remap else folder
 
     n_val = int(len(dataset) * val_fraction)
     n_train = len(dataset) - n_val
@@ -42,6 +78,9 @@ def build_train_val_loaders(cache_dir: str | Path, batch_size: int = 32,
 
 
 def build_test_loader(cache_dir: str | Path, batch_size: int = 32,
-                      image_size: int = 224) -> tuple[DataLoader, list[str]]:
-    dataset = build_image_folder(cache_dir, image_size=image_size)
+                      image_size: int = 224,
+                      class_remap: dict[str, str] | None = None,
+                      ) -> tuple[DataLoader, list[str]]:
+    folder = build_image_folder(cache_dir, image_size=image_size)
+    dataset: Dataset = _RemappedDataset(folder, class_remap) if class_remap else folder
     return DataLoader(dataset, batch_size=batch_size, shuffle=False), dataset.classes
