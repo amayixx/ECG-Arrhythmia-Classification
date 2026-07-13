@@ -137,6 +137,8 @@ ECG-Arrhythmia-Classification/
 ## Methodology
 
 ### 1. Data acquisition
+See "Setup Instructions and usage" below.
+
 `src/download_data.py` downloads all 48 MIT-BIH records directly from PhysioNet (~104 MB).
 
 ### 2. Signal preprocessing (`src/preprocessing.py`)
@@ -192,13 +194,15 @@ These features are the primary discriminator for class S (Wang et al., 2021).
 
 ---
 
-## Installation and usage
+## Setup Instructions and usage
 
-### Prerequisites
+### 1. Prerequisites
 - Python 3.10+
 - GPU recommended (CUDA or Intel Xe) for training notebooks 03 and 04
 
-### Environment setup
+### 2. Environment Configuration
+Clone the repository and set up the virtual environment to ensure all dependencies are correctly isolated:
+
 
 **Linux / macOS:**
 ```bash
@@ -214,13 +218,15 @@ python -m venv ECGvenv
 pip install -r requirements.txt
 ```
 
-### Data download
+### 3. Automated Data Acquisition
+To ensure reproducibility and handle the dataset size efficiently, we have developed a dedicated script to fetch the records directly from PhysioNet. Run the following command:
+
 ```bash
 python src/download_data.py
 ```
-Downloads ~104 MB into `data/raw/`.
+Note: This script will download approximately 104 MB of data into the `data/raw/` directory. These files are managed locally and are ignored by Git via .gitignore.
 
-### Running the notebooks
+### 4. Running the notebooks
 Run in order: `01` → `02` → `03` → `04`.
 
 > **Compute time warning:**
