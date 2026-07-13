@@ -246,3 +246,5 @@ Run in order: `01` → `02` → `03` → `04`.
 4. **Hannun, A.Y. et al. (2019).** Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network. *Nature Medicine*, 25, 65–69.
 
 5. **Isin, A. & Ozdalili, S. (2017).** Cardiac arrhythmia detection using deep learning. *Procedia Computer Science*, 120, 268–275.
+
+6. **Wang, T. et al. (2021).** Automatic ECG classification using continuous wavelet transform and convolutional neural network. *Entropy*, 23(1), 119.
