@@ -4,6 +4,26 @@
 
 ---
 
+### Declaration on the use of AI tools:
+
+We hereby declare that, within the scope of this project, we have used the following AI-based tool:
+
+- Claude (Anthropic), accessed via Claude Code
+
+to a limited extent. The tool was used as a support for the following purposes:
+
+1. **Code explanation and clarification of technical concepts** (libraries, methods, and ML terminology)
+2. **Code readability, structure, and organisation suggestions**
+3. **Project structure guidance and notebook ordering**
+4. **Text drafting and language support in formal academic English**
+5. **README and notebook formatting**
+
+All AI-generated content was reviewed and validated before use. 
+
+The model architecture decisions, data preprocessing pipeline, hyperparameter choices, result interpretation, and conclusions presented are the authors' own work.
+
+---
+
 ## Project description
 
 This project implements a complete automatic arrhythmia classification pipeline from ECG signals, using the **MIT-BIH Arrhythmia Database** (48 half-hour recordings, 360 Hz, two leads). The goal is to detect and characterise abnormal heartbeats following the clinical standard **AAMI EC57**, evaluated with the strictest inter-patient protocol in the literature.
