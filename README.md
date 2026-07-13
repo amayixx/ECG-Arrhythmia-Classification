@@ -241,10 +241,8 @@ Run in order: `01` → `02` → `03` → `04`.
 
 2. **Daydulo, Y.D. et al. (2023).** Cardiac arrhythmia detection using deep learning approach and time frequency representation of ECG signals. *BioMedical Engineering OnLine*, 22(1). PMC10588016.
 
-3. **Wang, T. et al. (2021).** ECG arrhythmia classification using a combination of residual and attentional mechanisms with a two-dimensional convolutional neural network. *Information Fusion*, 65, 174–183.
+3. **Zhai, X. & Tin, C. (2018).** Automated ECG classification using dual heartbeat coupling based on convolutional neural network. *IEEE Access*, 6, 27465–27472.
 
-4. **Zhai, X. & Tin, C. (2018).** Automated ECG classification using dual heartbeat coupling based on convolutional neural network. *IEEE Access*, 6, 27465–27472.
+4. **Hannun, A.Y. et al. (2019).** Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network. *Nature Medicine*, 25, 65–69.
 
-5. **Hannun, A.Y. et al. (2019).** Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network. *Nature Medicine*, 25, 65–69.
-
-6. **Isin, A. & Ozdalili, S. (2017).** Cardiac arrhythmia detection using deep learning. *Procedia Computer Science*, 120, 268–275.
+5. **Isin, A. & Ozdalili, S. (2017).** Cardiac arrhythmia detection using deep learning. *Procedia Computer Science*, 120, 268–275.
